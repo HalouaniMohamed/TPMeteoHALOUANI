@@ -8,13 +8,13 @@
 		<version>2.7.17</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.example</groupId>
-	<artifactId>Halouani-Mohamed-TP3</artifactId>
+	<groupId>com.halouani</groupId>
+	<artifactId>weather-by-address</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Halouani-Mohamed-TP3</name>
-	<description>Halouani-Mohamed-TP3</description>
+	<name>weather-by-address</name>
+	<description>Weather forecast for a French address</description>
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>17</java.version>
 	</properties>
 	<dependencies>
 		<dependency>

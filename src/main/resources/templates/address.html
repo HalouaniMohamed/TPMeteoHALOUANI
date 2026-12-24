@@ -38,6 +38,7 @@
 <div class="d-flex justify-content-center align-items-center vh-100">
     <div class="card p-4" style="width: 100%; max-width: 400px;">
         <h5 class="text-center mb-4">Find Weather Information</h5>
+        <div class="alert alert-warning" th:if="${error}" th:text="${error}"></div>
         <form action="/meteo" method="post">
             <div class="mb-3">
                 <label for="address" class="form-label">Enter your address:</label>
