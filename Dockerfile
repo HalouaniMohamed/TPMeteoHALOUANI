@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /src
 # The libraries change less often than the code: in their own layer, they are downloaded only when pom.xml changes.
 COPY pom.xml .
