@@ -1,4 +1,5 @@
 # One pull request a month for each kind of dependency, so that versions do not get old again.
+# Docker images are not here: their tags already receive patches, and the Java version is our choice.
 version: 2
 updates:
   - package-ecosystem: maven
@@ -8,10 +9,6 @@ updates:
     groups:
       maven:
         patterns: ["*"]
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: monthly
   - package-ecosystem: github-actions
     directory: /
     schedule:
