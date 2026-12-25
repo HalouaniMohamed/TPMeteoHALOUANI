@@ -8,7 +8,7 @@ RUN mvn -B package
 # Split the jar: the libraries (large, stable) go apart from our classes (small, often changed).
 RUN java -Djarmode=tools -jar target/app.jar extract --layers --destination layers
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 RUN useradd --system app
 COPY --from=build /src/layers/dependencies/ ./
