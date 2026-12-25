@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The Dockerfile runs the Maven tests, so a failed test stops the build here.
       - run: docker build -t app .
       # The image can be built and still not start: run it and ask for its health.
