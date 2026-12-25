@@ -11,7 +11,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       # The Dockerfile runs the Maven tests, so a failed test stops the build here.
       - run: docker build -t app .
+      # The image can be built and still not start: run it and ask for its health.
+      - name: Start the image and check its health
+        run: |
+          docker run -d --name app -p 8081:8081 -e METEO_API_TOKEN=not-a-real-token app
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8081/actuator/health
+      - name: Show the logs if a step failed
+        if: failure()
+        run: docker logs app
