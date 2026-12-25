@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Weather by address', ~{::section})}">
+<body>
+<section>
+    <h1 class="h3 mb-4">What is the weather today?</h1>
+    <div class="alert alert-warning" role="alert" th:if="${error}" th:text="${error}"></div>
+    <form th:action="@{/weather}" method="get">
+        <label for="address" class="form-label">French address</label>
+        <div class="input-group input-group-lg">
+            <input type="text" class="form-control" id="address" name="address" th:value="${param.address}"
+                   placeholder="1 place Bellecour, Lyon" maxlength="200" required autofocus>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+</section>
+</body>
+</html>

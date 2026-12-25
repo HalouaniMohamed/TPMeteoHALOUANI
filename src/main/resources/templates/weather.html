@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(${'Weather: ' + report.location.label}, ~{::section})}">
+<body>
+<section th:with="forecast=${report.forecast}">
+    <h1 class="h3 mb-1" th:text="${report.location.label}">1 Place Bellecour 69002 Lyon</h1>
+    <p class="text-body-secondary mb-4"
+       th:text="${#temporals.format(forecast.date, 'EEEE d MMMM yyyy', new java.util.Locale('en'))}">Friday 25 December 2026</p>
+
+    <dl class="row row-cols-2 row-cols-sm-3 g-3">
+        <div class="col">
+            <dt>Minimum</dt>
+            <dd class="value" th:text="|${forecast.minTemperature} °C|">3 °C</dd>
+        </div>
+        <div class="col">
+            <dt>Maximum</dt>
+            <dd class="value" th:text="|${forecast.maxTemperature} °C|">9 °C</dd>
+        </div>
+        <div class="col">
+            <dt>Wind</dt>
+            <dd class="value" th:text="|${forecast.windSpeed} km/h|">15 km/h</dd>
+        </div>
+        <div class="col">
+            <dt>Rain risk</dt>
+            <dd class="value" th:text="|${forecast.rainProbability} %|">40 %</dd>
+        </div>
+        <div class="col">
+            <dt>Fog risk</dt>
+            <dd class="value" th:text="|${forecast.fogProbability} %|">10 %</dd>
+        </div>
+        <div class="col">
+            <dt>Sun</dt>
+            <dd class="value" th:text="|${forecast.sunHours} h|">2 h</dd>
+        </div>
+    </dl>
+
+    <a class="btn btn-outline-primary mt-3" th:href="@{/}">Search another address</a>
+</section>
+</body>
+</html>

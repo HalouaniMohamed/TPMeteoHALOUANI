@@ -1,0 +1,8 @@
+main {
+    max-width: 40rem;
+}
+
+.value {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
