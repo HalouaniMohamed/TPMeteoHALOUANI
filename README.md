@@ -62,4 +62,4 @@ Technical choices:
 
 ## Credits
 
-A course project from ENSIM (Le Mans), 2025, reworked in December 2026 with the help of Claude.
+A course project from ENSIM (Le Mans), 2025, reworked in December 2026.
